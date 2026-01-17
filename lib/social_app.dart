@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'core/utils/constant.dart';
-import 'features/home_layout/home_layout_view.dart';
+import 'features/home_layout/presentation/pages/home_layout_view.dart';
 import 'features/login/presentation/pages/login_view.dart';
 
 class MyApp extends StatelessWidget {

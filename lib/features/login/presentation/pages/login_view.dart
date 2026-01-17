@@ -10,7 +10,7 @@ import '../../../../core/shared_widget/auth_header.dart';
 import '../../../../core/shared_widget/divider_with_text.dart';
 import '../../../../core/shared_widget/social_login_row.dart';
 import '../../../../core/shared_widget/auth_footer.dart';
-import '../../../home_layout/home_layout_view.dart';
+import '../../../home_layout/presentation/pages/home_layout_view.dart';
 import '../../../sign_up/presentation/pages/sign_up_view.dart';
 import '../../data/data_sources/login_remote_data_source.dart';
 import '../../../../core/utils/cache_helper.dart';

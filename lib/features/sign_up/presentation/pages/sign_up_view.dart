@@ -14,7 +14,7 @@ import '../../../../core/shared_widget/auth_footer.dart';
 import '../../../../core/utils/cache_helper.dart';
 import '../../../../core/utils/constant.dart';
 import '../../data/datasources/sign_up_remote_datasource.dart';
-import '../../../../features/home_layout/home_layout_view.dart';
+import '../../../home_layout/presentation/pages/home_layout_view.dart';
 import '../../data/repositories/sign_up_repository_impl.dart';
 import '../../domain/usecases/sign_up_usecase.dart';
 import '../manager/cubit.dart';

@@ -38,7 +38,7 @@ class SignUpRemoteDataSource implements SignUpDataSource {
     required CreateUserModel userModel,
   }) async {
     try {
-      var user = await FirebaseFirestore.instance.collection("users").doc(
+      var user = await FirebaseFirestore.instance.collection("users_tab").doc(
           userModel.id).set(userModel.toJson());
       return user;
     }on FirebaseAuthException catch (e) {
