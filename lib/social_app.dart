@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import 'core/utils/constant.dart';
+import 'features/home_layout/home_layout_view.dart';
 import 'features/login/presentation/pages/login_view.dart';
 
 class MyApp extends StatelessWidget {
@@ -8,6 +10,14 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+     Widget startWidget;
+
+    if (uId != null) {
+      startWidget = const HomeLayoutView();
+    } else {
+      startWidget =const LoginView();
+    }
+
     return ScreenUtilInit(
         designSize: const Size(360, 690),
         minTextAdapt: true,
@@ -18,7 +28,7 @@ class MyApp extends StatelessWidget {
                 scaffoldBackgroundColor:  Colors.white,
               ),
               debugShowCheckedModeBanner: false,
-              home: LoginView(),
+              home: startWidget,
             ),
     );
   }

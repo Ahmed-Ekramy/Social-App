@@ -10,8 +10,11 @@ import '../../../../core/shared_widget/auth_header.dart';
 import '../../../../core/shared_widget/divider_with_text.dart';
 import '../../../../core/shared_widget/social_login_row.dart';
 import '../../../../core/shared_widget/auth_footer.dart';
+import '../../../home_layout/home_layout_view.dart';
 import '../../../sign_up/presentation/pages/sign_up_view.dart';
 import '../../data/data_sources/login_remote_data_source.dart';
+import '../../../../core/utils/cache_helper.dart';
+import '../../../../core/utils/constant.dart';
 import '../manager/cubit.dart';
 import '../manager/states.dart';
 
@@ -34,13 +37,14 @@ class LoginView extends StatelessWidget {
               );
 
             } else if (state is LoginSuccessState) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text('Login Successful'),
-                  backgroundColor: Colors.green,
-                ),
-              );
-              // Navigator.pushReplacementNamed(context, '/home');
+              CacheHelper.saveData(key: 'uId', value: state.user.user!.uid).then((value) {
+                uId = state.user.user!.uid;
+                 Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(builder: (context) => const HomeLayoutView()),
+                  (route) => false,
+                );
+              });
             }
           },
           builder: (context, state) {

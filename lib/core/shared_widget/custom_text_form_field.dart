@@ -85,7 +85,7 @@ class CustomTextFormField extends StatelessWidget {
         hintText: hintText,
         labelText: labelText,
         hintStyle: TextStyle(
-          fontSize: 15.sp,
+          fontSize: 12.sp,
           fontWeight: FontWeight.w500,
           color: hintColor,
         ),

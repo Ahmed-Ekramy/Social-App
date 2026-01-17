@@ -11,7 +11,10 @@ import '../../../../core/shared_widget/auth_header.dart';
 import '../../../../core/shared_widget/divider_with_text.dart';
 import '../../../../core/shared_widget/social_login_row.dart';
 import '../../../../core/shared_widget/auth_footer.dart';
+import '../../../../core/utils/cache_helper.dart';
+import '../../../../core/utils/constant.dart';
 import '../../data/datasources/sign_up_remote_datasource.dart';
+import '../../../../features/home_layout/home_layout_view.dart';
 import '../../data/repositories/sign_up_repository_impl.dart';
 import '../../domain/usecases/sign_up_usecase.dart';
 import '../manager/cubit.dart';
@@ -25,24 +28,21 @@ class SignUpView extends StatelessWidget {
     return Scaffold(
       body: BlocProvider(
         create: (context) => SignUpCubit(
-          SignUpUseCase(
-            SignUpRepositoryImpl(
-              SignUpRemoteDataSource(firebaseAuth: FirebaseAuth.instance),
-            ),
-          ),
+          SignUpRemoteDataSource(),
         ),
         child: BlocConsumer<SignUpCubit, SignUpState>(
           listener: (context, state) {
             if (state is SignUpSuccessState) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text('Account created successfully! Welcome ${state.user.user?.displayName}'),
-                  backgroundColor: Colors.green,
-                ),
-              );
-              // Navigate to home or login
-              Navigator.pop(context);
-            } else if (state is SignUpErrorState) {
+              CacheHelper.saveData(key: 'uId', value: state.user.user!.uid).then((value) {
+                 uId = state.user.user!.uid;
+                Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(builder: (context) => const HomeLayoutView()),
+                  (route) => false,
+                );
+              });
+            }
+ else if (state is SignUpErrorState) {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: Text(state.message),

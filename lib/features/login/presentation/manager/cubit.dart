@@ -21,7 +21,7 @@ class LoginCubit extends Cubit<LoginState>{
   bool isPassword=true;
   void visibilityIcon(){
     isPassword=!isPassword;
-    emit(VisibilityIconState());
+    if (!isClosed) emit(VisibilityIconState());
   }
 
   final FocusNode emailFocusNode = FocusNode();
@@ -31,21 +31,27 @@ class LoginCubit extends Cubit<LoginState>{
     passwordFocusNode.requestFocus();
   }
 
-  void login( ) async {
+  void login() async {
     if (formKey.currentState?.validate() ?? false) {
-      emit(LoginLoadingState());
-      LoginDomainRepo loginDomainRepo = LoginDataRepo(loginDataSource: loginDataSource);
+      if (!isClosed) emit(LoginLoadingState());
+      LoginDomainRepo loginDomainRepo =
+          LoginDataRepo(loginDataSource: loginDataSource);
       LoginUseCase loginUseCase = LoginUseCase(loginDomainRepo);
-      var result =await loginUseCase.call( emailController.text, passwordController.text);
+      var result =
+          await loginUseCase.call(emailController.text, passwordController.text);
       print(" emailController.text.trim()${emailController.text.trim()}");
       print(" passwordController.text${passwordController.text}");
+
+      if (isClosed) return;
+
       result.fold((failure) {
-        emit(LoginErrorState(failure.message));
-      }, (user) =>
-        emit(LoginSuccessState(user)));
+        if (!isClosed) emit(LoginErrorState(failure.message));
+      }, (user) {
+        if (!isClosed) emit(LoginSuccessState(user));
+      });
     } else {
       autoValidateMode = AutovalidateMode.always;
-      emit(AutovalidateModeState());
+      if (!isClosed) emit(AutovalidateModeState());
     }
   }
   
