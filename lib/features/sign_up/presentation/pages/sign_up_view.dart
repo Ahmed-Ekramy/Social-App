@@ -54,11 +54,14 @@ class SignUpView extends StatelessWidget {
           builder: (context, state) {
             final cubit = SignUpCubit.get(context);
             return SafeArea(
-              child: SingleChildScrollView(
-                child: Padding(
+              child: AbsorbPointer(
+                absorbing: state is SignUpLoadingState,
+                child: SingleChildScrollView(
+                  child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 20.h),
                   child: Form(
                     key: cubit.formKey,
+                    autovalidateMode: cubit.autovalidateMode,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -228,7 +231,7 @@ class SignUpView extends StatelessWidget {
                   ),
                 ),
               ),
-            );
+            ));
           },
         ),
       ),

@@ -12,6 +12,7 @@ class SignUpCubit extends Cubit<SignUpState> {
 
   // Form and Controllers
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+  AutovalidateMode autovalidateMode = AutovalidateMode.disabled;
   final TextEditingController nameController = TextEditingController();
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
@@ -60,8 +61,8 @@ class SignUpCubit extends Cubit<SignUpState> {
         password: passwordController.text,
         name: nameController.text.trim(),
       );
- print( " emailController.text.trim()${ emailController.text.trim()}");
-      print( " passwordController.text${ passwordController.text}");
+      print(" emailController.text.trim()${emailController.text.trim()}");
+      print(" passwordController.text${passwordController.text}");
       result.fold(
         (failure) {
           print(failure.message);
@@ -69,6 +70,9 @@ class SignUpCubit extends Cubit<SignUpState> {
         },
         (user) => emit(SignUpSuccessState(user)),
       );
+    } else {
+      autovalidateMode = AutovalidateMode.always;
+      emit(AutovalidateModeState());
     }
   }
 

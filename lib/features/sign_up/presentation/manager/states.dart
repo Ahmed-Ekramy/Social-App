@@ -15,6 +15,8 @@ class SignUpErrorState extends SignUpState {
   SignUpErrorState(this.message);
 }
 
+class AutovalidateModeState extends SignUpState {}
+
 class VisibilityPasswordIconState extends SignUpState {}
 
 class VisibilityConfirmPasswordIconState extends SignUpState {}

@@ -69,7 +69,7 @@ class CustomTextFormField extends StatelessWidget {
       textInputAction: textInputAction,
       onFieldSubmitted: onFieldSubmitted,
       style: TextStyle(
-        fontSize: 20.sp,
+        fontSize: 15.sp,
         fontWeight: FontWeight.w500,
         color: textColor,
       ),

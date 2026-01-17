@@ -1,11 +1,23 @@
 import 'package:flutter/material.dart';
  import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:social_app/features/login/data/data_sources/login_data_source.dart';
+import 'package:social_app/features/login/domain/repositories/login_domain_repo.dart';
+import 'package:social_app/features/login/domain/use_cases/login_use_case.dart';
 import 'package:social_app/features/login/presentation/manager/states.dart';
+import 'package:social_app/features/sign_up/domain/usecases/sign_up_usecase.dart';
+
+import '../../data/repositories/login_data_repo.dart';
 
 class LoginCubit extends Cubit<LoginState>{
-  LoginCubit() : super(LoginInitialState());
+  LoginDataSource loginDataSource;
+  LoginCubit( {required this.loginDataSource}) : super(LoginInitialState());
   static LoginCubit get(context)=> BlocProvider.of(context);
-  
+
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+  AutovalidateMode autoValidateMode = AutovalidateMode.disabled;
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+
   bool isPassword=true;
   void visibilityIcon(){
     isPassword=!isPassword;
@@ -18,9 +30,29 @@ class LoginCubit extends Cubit<LoginState>{
   void requestPasswordFocus() {
     passwordFocusNode.requestFocus();
   }
+
+  void login( ) async {
+    if (formKey.currentState?.validate() ?? false) {
+      emit(LoginLoadingState());
+      LoginDomainRepo loginDomainRepo = LoginDataRepo(loginDataSource: loginDataSource);
+      LoginUseCase loginUseCase = LoginUseCase(loginDomainRepo);
+      var result =await loginUseCase.call( emailController.text, passwordController.text);
+      print(" emailController.text.trim()${emailController.text.trim()}");
+      print(" passwordController.text${passwordController.text}");
+      result.fold((failure) {
+        emit(LoginErrorState(failure.message));
+      }, (user) =>
+        emit(LoginSuccessState(user)));
+    } else {
+      autoValidateMode = AutovalidateMode.always;
+      emit(AutovalidateModeState());
+    }
+  }
   
   @override
   Future<void> close() {
+    emailController.dispose();
+    passwordController.dispose();
     emailFocusNode.dispose();
     passwordFocusNode.dispose();
     return super.close();
