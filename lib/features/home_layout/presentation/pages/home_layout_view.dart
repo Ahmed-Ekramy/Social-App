@@ -29,9 +29,26 @@ class HomeLayoutView extends StatelessWidget {
               }
             },
             child: Scaffold(
-              appBar: AppBar(title: Text(cubit.titles[cubit.currentIndex])),
+              appBar: AppBar(
+                actions: [
+                  Padding(
+                    padding:  EdgeInsets.symmetric( horizontal: 10.0.w),
+                    child: SvgPicture.asset(AppImages.search),
+                  ),
+                  Padding(
+                    padding:  EdgeInsets.only(right: 10.0.w),
+                    child: SvgPicture.asset(AppImages.notification),
+                  ),
+                ],
+                backgroundColor: Colors.transparent,
+                elevation: 0,
+                centerTitle: true,
+                title: Text(cubit.titles[cubit.currentIndex]),
+              ),
               body: cubit.screens[cubit.currentIndex],
-              floatingActionButton: SizedBox(
+              floatingActionButton: Visibility(
+              visible: MediaQuery.of(context).viewInsets.bottom == 0,
+              child: SizedBox(
                 height: 60.h,
                 width: 60.w,
                 child: FloatingActionButton(
@@ -48,6 +65,7 @@ class HomeLayoutView extends StatelessWidget {
                   ),
                 ),
               ),
+            ),
               floatingActionButtonLocation:
                   FloatingActionButtonLocation.centerDocked,
               bottomNavigationBar: BottomAppBar(
@@ -85,7 +103,7 @@ class HomeLayoutView extends StatelessWidget {
                                     fontSize: 12.sp,
                                   )
                                 : AppTextStyle.inter14w400mediumGrayColor
-                                    .copyWith(fontSize: 12.sp),
+                                      .copyWith(fontSize: 12.sp),
                           ),
                         ),
                       ),

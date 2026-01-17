@@ -13,6 +13,11 @@ class AppTextStyle{
     fontSize: 16.sp,
     fontWeight: FontWeight.w600,
   );
+  static TextStyle inter16w600Black= GoogleFonts.inter(
+    fontSize: 16.sp,
+    fontWeight: FontWeight.w600,
+    color: Colors.black,
+  );
   static TextStyle inter16w600Primary= GoogleFonts.inter(
     fontSize: 14.sp,
     fontWeight: FontWeight.w600,
@@ -22,6 +27,16 @@ class AppTextStyle{
     fontSize: 14.sp,
     fontWeight: FontWeight.w400,
     color: AppColors.mediumGrayColor,
+  );
+  static TextStyle inter14w400Black= GoogleFonts.inter(
+    fontSize: 14.sp,
+    fontWeight: FontWeight.w400,
+    color: Colors.black,
+  );
+  static TextStyle inter16w400Black= GoogleFonts.inter(
+    fontSize: 16.sp,
+    fontWeight: FontWeight.w400,
+    color: Colors.black,
   );
   static TextStyle inter16w500white= GoogleFonts.inter(
     fontSize: 16.sp,
