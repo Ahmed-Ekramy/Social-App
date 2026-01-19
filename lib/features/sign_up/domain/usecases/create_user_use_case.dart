@@ -1,8 +1,8 @@
 import 'package:dartz/dartz.dart';
-import 'package:social_app/features/sign_up/domain/repositories/sign_up_repository.dart';
+import 'package:social_app/core/models/user_model.dart';
 
 import '../../../../core/errors/failures.dart';
-import '../../data/models/create_user_model.dart';
+import '../repositories/sign_up_repository.dart';
 
 class CreateUseCase {
   SignUpRepository signUpRepository;
@@ -10,7 +10,8 @@ class CreateUseCase {
   CreateUseCase(this.signUpRepository);
 
   Future<Either<Failure, void>> call({
-    required CreateUserModel userModel,
+    required UserModel userModel,
   }) => signUpRepository.createUse(userModel: userModel,
   );
 }
+

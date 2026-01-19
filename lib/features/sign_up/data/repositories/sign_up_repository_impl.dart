@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:social_app/features/sign_up/data/models/create_user_model.dart';
+import 'package:social_app/core/models/user_model.dart';
+
 import '../../../../core/errors/failures.dart';
 import '../../domain/repositories/sign_up_repository.dart';
 import '../datasources/sign_up_datasource.dart';
@@ -32,7 +33,7 @@ class SignUpRepositoryImpl implements SignUpRepository {
 
   @override
   Future<Either<Failure, void>> createUse({
-    required CreateUserModel userModel,
+    required UserModel userModel,
   })async {
     try {
       final result = await dataSource.createUse(userModel: userModel);
@@ -44,3 +45,4 @@ class SignUpRepositoryImpl implements SignUpRepository {
     }
   }
 }
+

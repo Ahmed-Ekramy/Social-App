@@ -8,5 +8,6 @@ class AppImages{
   static String settings= "assets/svg/settings-svgrepo-com.svg";
   static String notification= "assets/svg/notification-svgrepo-com.svg";
   static String checkCircle= "assets/svg/verified-check-mark.svg";
+  static String arrow= "assets/svg/left-arrow.svg";
 
 }

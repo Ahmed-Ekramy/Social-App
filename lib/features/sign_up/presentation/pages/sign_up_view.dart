@@ -37,7 +37,7 @@ class SignUpView extends StatelessWidget {
                  uId = state.user.user!.uid;
                 Navigator.pushAndRemoveUntil(
                   context,
-                  MaterialPageRoute(builder: (context) => const HomeLayoutView()),
+                  MaterialPageRoute(builder: (context) =>  HomeLayoutView( uId: uId)),
                   (route) => false,
                 );
               });

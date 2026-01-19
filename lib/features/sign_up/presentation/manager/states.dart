@@ -1,6 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
 
-import '../../data/models/create_user_model.dart';
 abstract class SignUpState {}
 
 class SignUpInitialState extends SignUpState {}

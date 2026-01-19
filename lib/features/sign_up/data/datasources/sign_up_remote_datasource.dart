@@ -1,10 +1,9 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:social_app/features/sign_up/data/models/create_user_model.dart';
+import 'package:social_app/core/models/user_model.dart';
+import 'package:social_app/features/sign_up/data/datasources/sign_up_datasource.dart';
+
 import '../../../../core/errors/firebase_error_handler.dart';
-import '../models/sign_up_model.dart';
-import 'sign_up_datasource.dart';
 
 class SignUpRemoteDataSource implements SignUpDataSource {
   final FirebaseAuth firebaseAuth;
@@ -35,11 +34,11 @@ class SignUpRemoteDataSource implements SignUpDataSource {
 
   @override
   Future<void> createUse({
-    required CreateUserModel userModel,
+    required UserModel userModel,
   }) async {
     try {
-      var user = await FirebaseFirestore.instance.collection("users_tab").doc(
-          userModel.id).set(userModel.toJson());
+      var user = await FirebaseFirestore.instance.collection("users").doc(
+          userModel.uId).set(userModel.toJson());
       return user;
     }on FirebaseAuthException catch (e) {
       print('FirebaseAuthException code: ${e.code}');
@@ -50,3 +49,4 @@ class SignUpRemoteDataSource implements SignUpDataSource {
     }
   }
 }
+

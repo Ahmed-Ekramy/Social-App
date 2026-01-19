@@ -1,8 +1,5 @@
-import 'package:dartz/dartz.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import '../../../../core/errors/failures.dart';
-import '../models/create_user_model.dart';
-import '../models/sign_up_model.dart';
+import 'package:social_app/core/models/user_model.dart';
 
 abstract class SignUpDataSource {
   Future<UserCredential> signUp({
@@ -11,6 +8,7 @@ abstract class SignUpDataSource {
     required String name,
   });
   Future<void> createUse({
-    required CreateUserModel userModel,
+    required UserModel userModel,
   });
 }
+

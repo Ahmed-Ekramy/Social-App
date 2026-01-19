@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:social_app/core/models/user_model.dart';
 import 'package:social_app/features/sign_up/domain/repositories/sign_up_repository.dart';
 import '../../data/datasources/sign_up_remote_datasource.dart';
-import '../../data/models/create_user_model.dart';
 import '../../data/repositories/sign_up_repository_impl.dart';
 import '../../domain/usecases/create_user_use_case.dart';
 import '../../domain/usecases/sign_up_usecase.dart';
@@ -68,60 +68,51 @@ class SignUpCubit extends Cubit<SignUpState> {
         password: passwordController.text,
         name: nameController.text.trim(),
       );
-      print(" emailController.text.trim()${emailController.text.trim()}");
-      print(" passwordController.text${passwordController.text}");
-      
+
       if (isClosed) return;
 
-      result.fold((failure) {
-        print(failure.message);
-        if (!isClosed) emit(SignUpErrorState(failure.message));
-      }, (user) async {
-        // Await user creation in database before emitting success
-        await createUse(
-          name: nameController.text.trim(),
-          email: emailController.text.trim(),
-          password: passwordController.text,
-          confirmPassword: confirmPasswordController.text,
-          id: user.user!.uid,
-        );
-        
-        if (!isClosed) {
-          emit(SignUpSuccessState(user));
-        }
-      });
+      result.fold(
+        (failure) {
+          if (!isClosed) emit(SignUpErrorState(failure.message));
+        },
+        (user) async {
+          await createUse(
+            UserModel(
+              name: nameController.text.trim(),
+              email: emailController.text.trim(),
+              uId: user.user!.uid,
+              cover: "https://img.icons8.com/m_outlined/1200/image.jpg",
+              imageUrl: "https://fastpng.com/images/file/default-png-lmy4k0ke9wcvs5bc.png",
+              bio: "Ahmed Ekramy Flutter Developer",
+            )
+          );
+
+          if (!isClosed) {
+            emit(SignUpSuccessState(user));
+          }
+        },
+      );
     } else {
       autovalidateMode = AutovalidateMode.always;
       if (!isClosed) emit(AutovalidateModeState());
     }
   }
 
-  Future<void> createUse({
-    required String name,
-    required String email,
-    required String password,
-    required String confirmPassword,
-    required String id,
-  }) async {
-    CreateUserModel userModel = CreateUserModel(
-      name: name,
-      email: email,
-      password: password,
-      confirmPassword: confirmPassword,
-      id: id,
-    );
+  Future<void> createUse(UserModel userModel) async {
     SignUpRepository signUpUseCase = SignUpRepositoryImpl(dataSource);
     CreateUseCase createUseCase = CreateUseCase(signUpUseCase);
     final result = await createUseCase.call(userModel: userModel);
-    
+
     if (isClosed) return;
 
-    result.fold((failure) {
-      print(failure.message);
-      if (!isClosed) emit(CreateUserErrorState(failure.message));
-    }, (user) {
-      if (!isClosed) emit(CreateUserSuccessState());
-    });
+    result.fold(
+      (failure) {
+        if (!isClosed) emit(CreateUserErrorState(failure.message));
+      },
+      (user) {
+        if (!isClosed) emit(CreateUserSuccessState());
+      },
+    );
   }
 
   @override

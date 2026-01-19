@@ -3,13 +3,23 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:readmore/readmore.dart';
-import 'package:social_app/core/shared_widget/custom_text_form_field.dart';
 import 'package:social_app/core/utils/app_color.dart';
 import 'package:social_app/core/utils/app_images.dart';
 import 'package:social_app/core/utils/text_style.dart';
+import 'package:social_app/features/post_tab/data/models/post_model.dart';
+import 'package:social_app/features/home_tab/presentation/widgets/comments_bottom_sheet.dart';
+import 'package:social_app/features/home_tab/presentation/widgets/likes_bottom_sheet.dart';
+import '../../../../features/home_layout/presentation/manager/layout_cubit.dart';
+import '../../../../features/users_tab/presentation/pages/user_profile_view.dart';
+import 'package:social_app/core/models/user_model.dart';
+
+import '../manager/home_cubit.dart';
+import '../../../../features/home_layout/presentation/manager/layout_cubit.dart';
+
 
 class PostCard extends StatelessWidget {
-  const PostCard({super.key});
+  final PostModel postModel;
+  const PostCard({super.key, required this.postModel});
 
   @override
   Widget build(BuildContext context) {
@@ -27,13 +37,31 @@ class PostCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            // Header: Avatar, Name, Verified, Date
             Row(
+              crossAxisAlignment:  CrossAxisAlignment.start,
               children: [
-                CircleAvatar(
-                  radius: 24.r,
-                  backgroundImage: const AssetImage(
-                    'assets/images/cherry-731.png',
+                InkWell(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => UserProfileView(
+                          userModel: UserModel(
+                            uId: postModel.id,
+                            name: postModel.name,
+                            imageUrl: postModel.userImage,
+                            // Note: Other fields like bio/cover might be missing here if not in PostModel
+                            // A better approach would be to fetch full user profile by ID in UserProfileView
+                          )
+                        ),
+                      ),
+                    );
+                  },
+                  child: CircleAvatar(
+                    radius: 24.r,
+                    backgroundImage: NetworkImage(
+                      postModel.userImage ?? "https://fastpng.com/images/file/default-png-lmy4k0ke9wcvs5bc.png",
+                    ),
                   ),
                 ),
                 SizedBox(width: 12.w),
@@ -44,8 +72,10 @@ class PostCard extends StatelessWidget {
                       Row(
                         children: [
                           Text(
-                            "Ahmed Ekramy",
+                            postModel.name ?? "Unknown User",
                             style: AppTextStyle.inter16w600Black,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                           ),
                           SizedBox(width: 4.w),
                           SvgPicture.asset(
@@ -59,62 +89,88 @@ class PostCard extends StatelessWidget {
                         ],
                       ),
                       Text(
-                        "Yesterday at 1:09 PM",
+                       postModel.dateTime?.substring(0,10)?? "Just now",
                         style: AppTextStyle.inter14w400mediumGrayColor,
                       ),
                     ],
                   ),
                 ),
-                IconButton(
-                  onPressed: () {},
-                  icon: const Icon(Icons.more_horiz),
-                ),
               ],
             ),
             SizedBox(height: 12.h),
-            // Post Content with ReadMore
-            ReadMoreText(
-              "This is a sample post content. It should show up to three lines and then have a read more option if it's longer than that. This is to test the multi-line truncation and expansion logic. " * 3,
-              trimLines: 3,
-              colorClickableText: AppColors.primaryColor,
-              trimMode: TrimMode.Line,
-              trimCollapsedText: 'Show more',
-              trimExpandedText: 'Show less',
-              style: AppTextStyle.inter16w400Black,
-              moreStyle: AppTextStyle.inter14w400mediumGrayColor.copyWith(
-                color: AppColors.primaryColor,
-                fontWeight: FontWeight.bold,
+            if (postModel.textPost != null && postModel.textPost!.isNotEmpty)
+              ReadMoreText(
+                postModel.textPost!,
+                trimLines: 3,
+                colorClickableText: AppColors.primaryColor,
+                trimMode: TrimMode.Line,
+                trimCollapsedText: 'Show more',
+                trimExpandedText: 'Show less',
+                style: AppTextStyle.inter16w400Black,
+                moreStyle: AppTextStyle.inter14w400mediumGrayColor.copyWith(
+                  color: AppColors.primaryColor,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
-            ),
-            SizedBox(height: 12.h),
-            // Post Image
-            ClipRRect(
-              borderRadius: BorderRadius.circular(8.r),
-              child: Image.asset(
-                "assets/images/WhatsApp Image 2025-12-17 at 1.09.18 PM.jpeg",
-                width: double.infinity,
-                height: 200.h,
-                fit: BoxFit.cover,
+            if (postModel.postImage != null && postModel.postImage!.isNotEmpty)
+              Column(
+                children: [
+                  SizedBox(height: 12.h),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(8.r),
+                    child: Image.network(
+                      postModel.postImage!,
+                      width: double.infinity,
+                      height: 200.h,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                ],
               ),
-            ),
             SizedBox(height: 12.h),
             // Stats: Likes, Comments
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Row(
-                  children: [
-                    const Icon(FontAwesomeIcons.heart, color: Colors.red, size: 18),
-                    SizedBox(width: 6.w),
-                    Text("12", style: AppTextStyle.inter14w400Black),
-                  ],
+                InkWell(
+                  onTap: () {
+                    showModalBottomSheet(
+                      context: context, 
+                      builder: (_) => LikesBottomSheet(
+                        postId: postModel.postId!, 
+                        homeCubit: HomeCubit.get(context),
+                      )
+                    );
+                  },
+                  child: Row(
+                    children: [
+                      Icon(
+                         FontAwesomeIcons.heart,
+                        color: Colors.red,
+                        size: 18,
+                      ),
+                      SizedBox(width: 6.w),
+                      Text("${postModel.likesCount ?? 0}", style: AppTextStyle.inter14w400Black),
+                    ],
+                  ),
                 ),
-                Row(
-                  children: [
-                    const Icon(FontAwesomeIcons.comment, color: Colors.amber, size: 18),
-                    SizedBox(width: 6.w),
-                    Text("12 comments", style: AppTextStyle.inter14w400Black),
-                  ],
+                InkWell(
+                  onTap: () {
+                     showModalBottomSheet(
+                      context: context,
+                      builder: (_) => CommentsBottomSheet(
+                        postId: postModel.postId!,
+                        homeCubit: HomeCubit.get(context),
+                      ),
+                    );
+                  },
+                  child: Row(
+                    children: [
+                      const Icon(FontAwesomeIcons.comment, color: Colors.amber, size: 18),
+                      SizedBox(width: 6.w),
+                      Text("${postModel.commentsCount ?? 0} comments", style: AppTextStyle.inter14w400Black),
+                    ],
+                  ),
                 ),
               ],
             ),
@@ -127,8 +183,8 @@ class PostCard extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: 16.r,
-                  backgroundImage: const AssetImage(
-                    'assets/images/cherry-731.png',
+                  backgroundImage:  NetworkImage(
+                    postModel.userImage ?? "https://fastpng.com/images/file/default-png-lmy4k0ke9wcvs5bc.png" ,
                   ),
                 ),
                 SizedBox(width: 10.w),
@@ -140,21 +196,42 @@ class PostCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(20.r),
                     ),
                     child: TextField(
+                      controller: HomeCubit.get(context).textCommentController,
+                      cursorColor: AppColors.primaryColor,
                       decoration: InputDecoration(
                         hintText: "Write a comment...",
                         hintStyle: AppTextStyle.inter14w400mediumGrayColor,
                         border: InputBorder.none,
                         contentPadding: EdgeInsets.symmetric(vertical: 8.h),
                       ),
+                      onSubmitted: (value) {
+                        if (value.isNotEmpty && postModel.postId != null) {
+                          HomeCubit.get(context).addComment(
+                              postModel.postId!, 
+                              value, 
+                              LayoutCubit.get(context).userModel!);
+                          HomeCubit.get(context).textCommentController.clear();
+                        }
+                      },
                     ),
                   ),
                 ),
                 SizedBox(width: 10.w),
-                 Icon(
-                  FontAwesomeIcons.solidHeart,
-                  color: Colors.red,
-                  size: 20.sp,
-                ),
+                  InkWell(
+                   onTap: () {
+                     if (postModel.postId != null) {
+                       HomeCubit.get(context).likePost(
+                         postModel.postId!,
+                         LayoutCubit.get(context).userModel!
+                       );
+                     }
+                   },
+                   child: Icon(
+                     (postModel.isLiked ?? false) ? FontAwesomeIcons.solidHeart : FontAwesomeIcons.heart,
+                    color: Colors.red,
+                    size: 20.sp,
+                                   ),
+                 ),
               ],
             ),
           ],
