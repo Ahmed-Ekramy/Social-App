@@ -57,4 +57,5 @@ class LayoutCubit extends Cubit<LayoutState> {
       },
     );
   }
+
 }
