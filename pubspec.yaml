@@ -48,6 +48,8 @@ dependencies:
   readmore: ^3.0.0
   image_picker: ^1.2.1
   cloudinary_public: ^0.23.1
+  firebase_messaging: ^16.1.1
+  fluttertoast: ^9.0.0
 
 dev_dependencies:
   flutter_test:
