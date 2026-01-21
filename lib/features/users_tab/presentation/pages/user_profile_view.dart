@@ -62,7 +62,7 @@ class UserProfileView extends StatelessWidget {
             // Name
             Text(
               userModel.name ?? "",
-              style: AppTextStyle.inter24w700Black,
+              style: AppTextStyle.inter24w700(context),
             ),
             SizedBox(height: 5.h),
             // Bio
@@ -76,8 +76,8 @@ class UserProfileView extends StatelessWidget {
                   trimMode: TrimMode.Line,
                   trimCollapsedText: 'Show more',
                   trimExpandedText: 'Show less',
-                  style: AppTextStyle.inter14w500mediumGray,
-                  moreStyle: AppTextStyle.inter14w400mediumGrayColor.copyWith(
+                  style: AppTextStyle.inter14w500(context),
+                  moreStyle: AppTextStyle.inter14w400(context).copyWith(
                     color: AppColors.primaryColor,
                     fontWeight: FontWeight.bold,
                   ),

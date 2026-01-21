@@ -21,13 +21,13 @@ class AuthHeader extends StatelessWidget {
         Center(
           child: Text(
             title,
-            style: AppTextStyle.inter30Bold,
+            style: AppTextStyle.inter30Bold(context),
           ),
         ),
         Center(
           child: Text(
             subtitle,
-            style: AppTextStyle.inter14w400mediumGrayColor,
+            style: AppTextStyle.inter14w400(context),
           ),
         ),
         SizedBox(height: 20.h),

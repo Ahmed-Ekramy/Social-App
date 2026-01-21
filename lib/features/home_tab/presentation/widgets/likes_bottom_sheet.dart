@@ -33,7 +33,7 @@ class LikesBottomSheet extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
               child: Column(
                 children: [
-                   Text("Likes", style: AppTextStyle.inter18w600Black),
+                   Text("Likes", style: AppTextStyle.inter18w600(context)),
                    SizedBox(height: 16.h),
                   Expanded(
                     child: ListView.separated(
@@ -59,7 +59,7 @@ class LikesBottomSheet extends StatelessWidget {
                                 ),
                               ),
                               SizedBox(width: 12.w),
-                              Text(user.name ?? "Unknown", style: AppTextStyle.inter16w600Black),
+                              Text(user.name ?? "Unknown", style: AppTextStyle.inter16w600(context)),
                             ],
                           ),
                         );

@@ -55,7 +55,7 @@ class PostTabView extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text('Create Post', style: AppTextStyle.inter18w600Black),
+                      Text('Create Post', style: AppTextStyle.inter18w600(context)),
                       Padding(
                         padding: EdgeInsets.symmetric(
                           horizontal: 8.w,
@@ -108,7 +108,7 @@ class PostTabView extends StatelessWidget {
                           children: [
                             Text(
                               userModel.name ?? "",
-                              style: AppTextStyle.inter16w600Black,
+                              style: AppTextStyle.inter16w600(context),
                             ),
                             SizedBox(height: 4.h),
                             Container(
@@ -131,8 +131,8 @@ class PostTabView extends StatelessWidget {
                                   Text(
                                     'Public',
                                     style: AppTextStyle
-                                        .inter14w400mediumGrayColor
-                                        .copyWith(fontSize: 12.sp),
+                                        .inter14w400(context)
+                                        .copyWith(fontSize: 12.sp, color: AppColors.mediumGrayColor),
                                   ),
                                   Icon(
                                     Icons.arrow_drop_down,
@@ -160,12 +160,12 @@ class PostTabView extends StatelessWidget {
                     },
                     decoration: InputDecoration(
                       hintText: "What's on your mind?",
-                      hintStyle: AppTextStyle.inter16w500mediumGray.copyWith(
+                      hintStyle: AppTextStyle.inter16w500(context).copyWith(
                         color: Colors.grey[400],
                       ),
-                      border: InputBorder.none,
+                    border: InputBorder.none,
                     ),
-                    style: AppTextStyle.inter16w400Black,
+                    style: AppTextStyle.inter16w400(context),
                   ),
                   if (cubit.postImage != null) SizedBox(height: 20.h),
                   if (cubit.postImage != null)

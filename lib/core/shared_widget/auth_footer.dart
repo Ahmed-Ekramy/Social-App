@@ -21,7 +21,7 @@ class AuthFooter extends StatelessWidget {
       children: [
         Text(
           questionText,
-          style: AppTextStyle.inter14w400mediumGrayColor,
+          style: AppTextStyle.inter14w400(context),
         ),
         SizedBox(width: 5.w),
         GestureDetector(

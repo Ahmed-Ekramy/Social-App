@@ -65,7 +65,7 @@ class LoginView extends StatelessWidget {
                             title: 'Welcome Back',
                             subtitle: 'Sign In To Connection Your Community',
                           ),
-                          Text('Email', style: AppTextStyle.inter16w600),
+                          Text('Email', style: AppTextStyle.inter16w600(context)),
                           SizedBox(height: 10.h),
                           CustomTextFormField(
                             controller: cubit.emailController,
@@ -90,7 +90,7 @@ class LoginView extends StatelessWidget {
                             },
                           ),
                           SizedBox(height: 10.h),
-                          Text('Password', style: AppTextStyle.inter16w600),
+                          Text('Password', style: AppTextStyle.inter16w600(context)),
                           SizedBox(height: 10.h),
                           CustomTextFormField(
                             controller: cubit.passwordController,

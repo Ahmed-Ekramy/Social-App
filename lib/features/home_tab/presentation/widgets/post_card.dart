@@ -24,12 +24,12 @@ class PostCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      color: Colors.white,
+      color: Theme.of(context).cardColor,
       elevation: 0,
-      margin: EdgeInsets.symmetric(vertical: 8.h, horizontal: 12.w),
+      margin: EdgeInsets.symmetric(vertical: 8.h, horizontal: 8.w),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(8.r),
-        side: BorderSide(color: Colors.grey.shade300, width: 0.5),
+        side: BorderSide(color: Theme.of(context).dividerColor, width: 0.5),
       ),
       child: Padding(
         padding: EdgeInsets.all(12.r),
@@ -50,8 +50,6 @@ class PostCard extends StatelessWidget {
                             uId: postModel.id,
                             name: postModel.name,
                             imageUrl: postModel.userImage,
-                            // Note: Other fields like bio/cover might be missing here if not in PostModel
-                            // A better approach would be to fetch full user profile by ID in UserProfileView
                           )
                         ),
                       ),
@@ -73,7 +71,7 @@ class PostCard extends StatelessWidget {
                         children: [
                           Text(
                             postModel.name ?? "Unknown User",
-                            style: AppTextStyle.inter16w600Black,
+                            style: AppTextStyle.inter16w600(context),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -90,7 +88,7 @@ class PostCard extends StatelessWidget {
                       ),
                       Text(
                        postModel.dateTime?.substring(0,10)?? "Just now",
-                        style: AppTextStyle.inter14w400mediumGrayColor,
+                        style: AppTextStyle.inter14w400(context),
                       ),
                     ],
                   ),
@@ -106,8 +104,8 @@ class PostCard extends StatelessWidget {
                 trimMode: TrimMode.Line,
                 trimCollapsedText: 'Show more',
                 trimExpandedText: 'Show less',
-                style: AppTextStyle.inter16w400Black,
-                moreStyle: AppTextStyle.inter14w400mediumGrayColor.copyWith(
+                style: AppTextStyle.inter16w400(context),
+                moreStyle: AppTextStyle.inter14w400(context).copyWith(
                   color: AppColors.primaryColor,
                   fontWeight: FontWeight.bold,
                 ),
@@ -150,7 +148,9 @@ class PostCard extends StatelessWidget {
                         size: 18,
                       ),
                       SizedBox(width: 6.w),
-                      Text("${postModel.likesCount ?? 0}", style: AppTextStyle.inter14w400Black),
+                      Text("${postModel.likesCount ?? 0}", 
+                        style: AppTextStyle.inter14w400(context)
+                      ),
                     ],
                   ),
                 ),
@@ -168,7 +168,9 @@ class PostCard extends StatelessWidget {
                     children: [
                       const Icon(FontAwesomeIcons.comment, color: Colors.amber, size: 18),
                       SizedBox(width: 6.w),
-                      Text("${postModel.commentsCount ?? 0} comments", style: AppTextStyle.inter14w400Black),
+                      Text("${postModel.commentsCount ?? 0} comments", 
+                        style: AppTextStyle.inter14w400(context)
+                      ),
                     ],
                   ),
                 ),
@@ -176,7 +178,7 @@ class PostCard extends StatelessWidget {
             ),
             Padding(
               padding: EdgeInsets.symmetric(vertical: 8.h),
-              child: Divider(color: Colors.grey.shade200),
+              child: Divider(color: Theme.of(context).dividerColor),
             ),
             // Footer: Comment Input
             Row(
@@ -192,15 +194,17 @@ class PostCard extends StatelessWidget {
                   child: Container(
                     padding: EdgeInsets.symmetric(horizontal: 12.w),
                     decoration: BoxDecoration(
-                      color: Colors.grey.shade100,
+                      color: Theme.of(context).inputDecorationTheme.fillColor ?? Theme.of(context).scaffoldBackgroundColor, // Use scaffold background or specific input color
                       borderRadius: BorderRadius.circular(20.r),
+                      border: Border.all(color: Theme.of(context).dividerColor)
                     ),
                     child: TextField(
                       controller: HomeCubit.get(context).textCommentController,
                       cursorColor: AppColors.primaryColor,
+                      style: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color),
                       decoration: InputDecoration(
                         hintText: "Write a comment...",
-                        hintStyle: AppTextStyle.inter14w400mediumGrayColor,
+                        hintStyle: AppTextStyle.inter14w400(context),
                         border: InputBorder.none,
                         contentPadding: EdgeInsets.symmetric(vertical: 8.h),
                       ),

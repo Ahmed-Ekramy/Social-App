@@ -53,5 +53,6 @@ void main() async {
   await ScreenUtil.ensureScreenSize();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   uId = CacheHelper.getData(key: 'uId');
-  runApp(const MyApp());
+  bool? isDark = CacheHelper.getData(key: 'isDark');
+  runApp(MyApp(isDark: isDark,));
 }

@@ -69,7 +69,7 @@ class SignUpView extends StatelessWidget {
                           title: 'Create Account',
                           subtitle: 'Sign Up To Join Our Community',
                         ),
-                        Text('Name', style: AppTextStyle.inter16w600),
+                        Text('Name', style: AppTextStyle.inter16w600(context)),
                         SizedBox(height: 10.h),
                         CustomTextFormField(
                           controller: cubit.nameController,
@@ -91,7 +91,7 @@ class SignUpView extends StatelessWidget {
                           },
                         ),
                         SizedBox(height: 10.h),
-                        Text('Email', style: AppTextStyle.inter16w600),
+                        Text('Email', style: AppTextStyle.inter16w600(context)),
                         SizedBox(height: 10.h),
                         CustomTextFormField(
                           controller: cubit.emailController,
@@ -117,7 +117,7 @@ class SignUpView extends StatelessWidget {
                           },
                         ),
                         SizedBox(height: 10.h),
-                        Text('Password', style: AppTextStyle.inter16w600),
+                        Text('Password', style: AppTextStyle.inter16w600(context)),
                         SizedBox(height: 10.h),
                         CustomTextFormField(
                             controller:  cubit.passwordController,
@@ -164,7 +164,7 @@ class SignUpView extends StatelessWidget {
                           ),
                         ),
                         SizedBox(height: 10.h),
-                        Text('Confirm Password', style: AppTextStyle.inter16w600),
+                        Text('Confirm Password', style: AppTextStyle.inter16w600(context)),
                         SizedBox(height: 10.h),
                         CustomTextFormField(
                           controller:  cubit.confirmPasswordController,

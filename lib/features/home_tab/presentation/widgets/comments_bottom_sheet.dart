@@ -35,7 +35,7 @@ class CommentsBottomSheet extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
               child: Column(
                 children: [
-                   Text("Comments", style: AppTextStyle.inter18w600Black),
+                   Text("Comments", style: AppTextStyle.inter18w600(context)),
                    SizedBox(height: 16.h),
                   Expanded(
                     child: ListView.separated(
@@ -91,9 +91,9 @@ class CommentsBottomSheet extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(comment.name ?? "Unknown", style: AppTextStyle.inter16w600Black),
+                Text(comment.name ?? "Unknown", style: AppTextStyle.inter16w600(context)),
                 SizedBox(height: 4.h),
-                Text(comment.text ?? "", style: AppTextStyle.inter14w400Black),
+                Text(comment.text ?? "", style: AppTextStyle.inter14w400(context)),
               ],
             ),
           ),

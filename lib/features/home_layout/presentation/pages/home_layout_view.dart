@@ -50,20 +50,7 @@ final String ?uId;
             }
           },
           child: Scaffold(
-            appBar: cubit.currentIndex == 2 || cubit.currentIndex == 3
-                ? null
-                : AppBar(
-              actions: [
-                Padding(
-                  padding:  EdgeInsets.only(right: 10.0.w),
-                  child: SvgPicture.asset(AppImages.notification),
-                ),
-              ],
-              backgroundColor: Colors.transparent,
-              elevation: 0,
-              centerTitle: true,
-              title: Text(cubit.titles[cubit.currentIndex]),
-            ),
+
             body: cubit.screens[cubit.currentIndex],
             floatingActionButton: Visibility(
             visible: MediaQuery.of(context).viewInsets.bottom == 0,
@@ -98,7 +85,7 @@ final String ?uId;
               clipBehavior: Clip.antiAlias,
               child: Container(
                 height: 75.h,
-                decoration: const BoxDecoration(color: Colors.white),
+                decoration:  BoxDecoration(color:  Theme.of(context).scaffoldBackgroundColor),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
@@ -124,8 +111,8 @@ final String ?uId;
                               ? AppTextStyle.inter16w600Primary.copyWith(
                                   fontSize: 12.sp,
                                 )
-                              : AppTextStyle.inter14w400mediumGrayColor
-                                    .copyWith(fontSize: 12.sp),
+                              : AppTextStyle.inter14w400(context)
+                                    .copyWith(fontSize: 12.sp, color: AppColors.mediumGrayColor),
                         ),
                       ),
                     ),

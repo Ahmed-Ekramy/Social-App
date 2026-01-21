@@ -13,7 +13,7 @@ class UserChatCard extends StatelessWidget {
     return Container(
       padding:  EdgeInsets.symmetric( vertical: 10.h , horizontal: 10.w),
       decoration:  BoxDecoration(
-        color: Colors.white,
+        color:Theme.of(context).scaffoldBackgroundColor,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
@@ -33,7 +33,7 @@ class UserChatCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(user.name??"",style: AppTextStyle.inter16w600Black,),
+            Text(user.name??"",style: AppTextStyle.inter16w600(context),),
           ],
         )
       ],)

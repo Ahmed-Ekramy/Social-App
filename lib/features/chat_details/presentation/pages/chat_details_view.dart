@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/utils/app_color.dart';
 import '../../../../core/utils/constant.dart';
+import '../../../../core/utils/text_style.dart';
 import '../../data/data_sources/chat_details_remote_data_source.dart';
 import '../../data/repositories/chat_details_repo_impl.dart';
 import '../../domain/use_cases/get_messages_use_case.dart';
@@ -66,9 +67,8 @@ class _ChatDetailsViewState extends State<ChatDetailsView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+
       appBar: AppBar(
-        backgroundColor: Colors.white,
         elevation: 0.5,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios, color: Colors.blue),
@@ -87,18 +87,14 @@ class _ChatDetailsViewState extends State<ChatDetailsView> {
               children: [
                 Text(
                   widget.receiverName,
-                  style: const TextStyle(
-                    color: Colors.black,
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: AppTextStyle.inter16w600(context),
                 ),
                 const Row(
                   children: [
                     Text(
                       'Active now',
                       style: TextStyle(
-                        color: Colors.grey,
+                        color: Colors.greenAccent,
                         fontSize: 12,
                       ),
                     ),

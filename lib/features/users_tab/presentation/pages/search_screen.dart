@@ -20,7 +20,7 @@ class SearchScreen extends StatelessWidget {
             title: Container(
               height: 40.h,
               decoration: BoxDecoration(
-                color: Colors.grey[200],
+                color:Theme.of(context).cardColor,
                 borderRadius: BorderRadius.circular(8.r),
               ),
               child: TextField(
@@ -28,6 +28,8 @@ class SearchScreen extends StatelessWidget {
                 autofocus: true,
                 decoration: InputDecoration(
                   hintText: "Search...",
+                  hintStyle: AppTextStyle.inter16w500(context),
+
                   border: InputBorder.none,
                   contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                 ),
@@ -62,7 +64,7 @@ class SearchScreen extends StatelessWidget {
                                 ),
                               ),
                               SizedBox(width: 12.w),
-                              Text(user.name ?? "Unknown", style: AppTextStyle.inter16w600Black),
+                              Text(user.name ?? "Unknown", style: AppTextStyle.inter16w600(context)),
                             ],
                           ),
                         );

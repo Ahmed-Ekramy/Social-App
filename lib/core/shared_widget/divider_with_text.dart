@@ -24,7 +24,7 @@ class DividerWithText extends StatelessWidget {
         SizedBox(width: 5.w),
         Text(
           text,
-          style: AppTextStyle.inter14w400mediumGrayColor,
+          style: AppTextStyle.inter14w400(context),
         ),
         SizedBox(width: 5.w),
         Expanded(

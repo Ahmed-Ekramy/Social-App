@@ -55,7 +55,7 @@ class HomeTabView extends StatelessWidget {
               physics: const BouncingScrollPhysics(),
               slivers: [
                 SliverPadding(
-                  padding: EdgeInsets.only(bottom: 30.h),
+                  padding: EdgeInsets.symmetric(vertical: 30.h),
                   sliver: SliverList.builder(
                     itemBuilder: (context, index) => PostCard(postModel: cubit.posts[index]),
                     itemCount: cubit.posts.length,

@@ -15,19 +15,19 @@ class StatItem extends StatelessWidget {
       width: 100.w,
       padding: EdgeInsets.symmetric(vertical: 16.h),
       decoration: BoxDecoration(
-        color: Colors.grey.shade100,
+        color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(16.r),
       ),
       child: Column(
         children: [
           Text(
             value,
-            style: AppTextStyle.inter18w600Black,
+            style: AppTextStyle.inter18w600(context),
           ),
           SizedBox(height: 4.h),
           Text(
             label,
-            style: AppTextStyle.inter14w500mediumGray,
+            style: AppTextStyle.inter14w400(context),
           ),
         ],
       ),

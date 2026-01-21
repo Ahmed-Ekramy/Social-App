@@ -42,8 +42,9 @@ class NavItem extends StatelessWidget {
               label,
               style: isSelected
                   ? AppTextStyle.inter16w600Primary.copyWith(fontSize: 12.sp)
-                  : AppTextStyle.inter14w400mediumGrayColor.copyWith(
+                  : AppTextStyle.inter14w400(context).copyWith(
                       fontSize: 12.sp,
+                      color: AppColors.mediumGrayColor, // Keep specific gray if needed for NavItem unselected state, or rely on theme
                     ),
             ),
           ],
