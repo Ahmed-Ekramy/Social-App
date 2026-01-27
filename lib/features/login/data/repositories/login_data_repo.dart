@@ -10,4 +10,13 @@ class LoginDataRepo implements LoginDomainRepo{
   @override
   Future<Either<Failure, UserCredential>> login(String email, String password) => loginDataSource.login(email, password);
 
+  @override
+  Future<Either<Failure, UserCredential>> signInWithGoogle() => loginDataSource.signInWithGoogle();
+
+  @override
+  Future<Either<Failure, UserCredential>> signInWithFacebook() => loginDataSource.signInWithFacebook();
+
+  @override
+  Future<Either<Failure, void>> logout() => loginDataSource.logout();
+
 }

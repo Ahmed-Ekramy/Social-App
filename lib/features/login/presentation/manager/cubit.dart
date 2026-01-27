@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:social_app/features/login/data/data_sources/login_data_source.dart';
 import 'package:social_app/features/login/domain/repositories/login_domain_repo.dart';
 import 'package:social_app/features/login/domain/use_cases/login_use_case.dart';
+import 'package:social_app/features/login/domain/use_cases/google_login_use_case.dart';
+import 'package:social_app/features/login/domain/use_cases/facebook_login_use_case.dart';
 import 'package:social_app/features/login/presentation/manager/states.dart';
 import 'package:social_app/features/sign_up/domain/usecases/sign_up_usecase.dart';
 
@@ -53,6 +55,34 @@ class LoginCubit extends Cubit<LoginState>{
       autoValidateMode = AutovalidateMode.always;
       if (!isClosed) emit(AutovalidateModeState());
     }
+  }
+
+  void googleLogin() async {
+    emit(LoginLoadingState());
+    LoginDomainRepo loginDomainRepo = LoginDataRepo(loginDataSource: loginDataSource);
+    GoogleLoginUseCase googleLoginUseCase = GoogleLoginUseCase(loginDomainRepo: loginDomainRepo);
+    var result = await googleLoginUseCase.call();
+    
+    if (isClosed) return;
+    
+    result.fold((failure) {
+      if (!isClosed) emit(LoginErrorState(failure.message));
+    }, (user) {
+      if (!isClosed) emit(LoginSuccessState(user));
+    });
+  }
+
+  void facebookLogin() async {
+    emit(LoginLoadingState());
+    LoginDomainRepo loginDomainRepo = LoginDataRepo(loginDataSource: loginDataSource);
+    FacebookLoginUseCase facebookLoginUseCase = FacebookLoginUseCase(loginDomainRepo: loginDomainRepo);
+    var result = await facebookLoginUseCase.call();
+    if (isClosed) return;
+    result.fold((failure) {
+      if (!isClosed) emit(LoginErrorState(failure.message));
+    }, (user) {
+      if (!isClosed) emit(LoginSuccessState(user));
+    });
   }
   
   @override

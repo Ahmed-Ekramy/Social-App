@@ -19,7 +19,6 @@ class ChatInputWidget extends StatelessWidget {
       color: Theme.of(context).scaffoldBackgroundColor,
       child: Row(
         children: [
-
           Expanded(
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -29,10 +28,12 @@ class ChatInputWidget extends StatelessWidget {
               ),
               child: TextField(
                 controller: controller,
+                style: TextStyle(color: Colors.black, fontSize: 14.sp),
                 decoration:  InputDecoration(
                   hintText: 'Message...',
                   border: InputBorder.none,
                   hintStyle: TextStyle(color: Colors.grey, fontSize: 14.sp),
+
                 ),
                 onSubmitted: (_) => onSend(),
               ),

@@ -13,6 +13,7 @@ import 'package:social_app/features/home_tab/presentation/manager/home_cubit.dar
 
 import 'package:social_app/features/home_tab/presentation/manager/home_state.dart';
 import 'package:social_app/features/home_tab/presentation/widgets/post_card.dart';
+import 'package:social_app/features/home_tab/presentation/widgets/skeleton_post_card.dart';
 
 class HomeTabView extends StatelessWidget {
   const HomeTabView({super.key});
@@ -42,8 +43,19 @@ class HomeTabView extends StatelessWidget {
         builder: (context, state) {
           var cubit = HomeCubit.get(context);
           
-          if (state is GetPostsLoading && cubit.posts.isEmpty) {
-            return const Center(child: CircularProgressIndicator());
+            if (state is GetPostsLoading && cubit.posts.isEmpty) {
+            return CustomScrollView(
+              physics: const NeverScrollableScrollPhysics(),
+              slivers: [
+                SliverPadding(
+                  padding: EdgeInsets.symmetric(vertical: 30.h),
+                  sliver: SliverList.builder(
+                    itemBuilder: (context, index) => const SkeletonPostCard(),
+                    itemCount: 5,
+                  ),
+                ),
+              ],
+            );
           } else if (state is GetPostsError && cubit.posts.isEmpty) {
             return Center(child: Text(state.message));
           } else {

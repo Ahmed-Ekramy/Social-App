@@ -147,7 +147,14 @@ class LoginView extends StatelessWidget {
                           SizedBox(height: 10.h),
                           DividerWithText(),
                           SizedBox(height: 10.h),
-                          SocialLoginRow(),
+                          SocialLoginRow(
+                            onGooglePressed: () {
+                              cubit.googleLogin();
+                            },
+                            onFacebookPressed: () {
+                              cubit.facebookLogin();
+                            },
+                          ),
                           SizedBox(height: 10.h),
                           AuthFooter(
                             questionText: 'Don\'t have an account?',

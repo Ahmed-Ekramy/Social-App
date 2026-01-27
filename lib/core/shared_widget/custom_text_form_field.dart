@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:social_app/core/utils/text_style.dart';
 
 class CustomTextFormField extends StatelessWidget {
   const CustomTextFormField({
@@ -68,11 +69,7 @@ class CustomTextFormField extends StatelessWidget {
       enabled: enabled,
       textInputAction: textInputAction,
       onFieldSubmitted: onFieldSubmitted,
-      style: TextStyle(
-        fontSize: 15.sp,
-        fontWeight: FontWeight.w500,
-        color: textColor,
-      ),
+      style: AppTextStyle.inter16w500white,
       cursorColor: cursorColor,
       cursorHeight: 20.h,
       cursorWidth: 2.5.w,

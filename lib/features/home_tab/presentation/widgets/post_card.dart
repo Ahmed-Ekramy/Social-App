@@ -3,6 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:readmore/readmore.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:social_app/core/shared_widget/cached_image_widget.dart';
 import 'package:social_app/core/utils/app_color.dart';
 import 'package:social_app/core/utils/app_images.dart';
 import 'package:social_app/core/utils/text_style.dart';
@@ -57,7 +59,7 @@ class PostCard extends StatelessWidget {
                   },
                   child: CircleAvatar(
                     radius: 24.r,
-                    backgroundImage: NetworkImage(
+                    backgroundImage: CachedNetworkImageProvider(
                       postModel.userImage ?? "https://fastpng.com/images/file/default-png-lmy4k0ke9wcvs5bc.png",
                     ),
                   ),
@@ -116,8 +118,8 @@ class PostCard extends StatelessWidget {
                   SizedBox(height: 12.h),
                   ClipRRect(
                     borderRadius: BorderRadius.circular(8.r),
-                    child: Image.network(
-                      postModel.postImage!,
+                    child: CachedImageWidget(
+                      imageUrl: postModel.postImage??"https://fastpng.com/images/file/default-png-lmy4k0ke9wcvs5bc.png",
                       width: double.infinity,
                       height: 200.h,
                       fit: BoxFit.cover,
@@ -185,7 +187,7 @@ class PostCard extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: 16.r,
-                  backgroundImage:  NetworkImage(
+                  backgroundImage:  CachedNetworkImageProvider(
                     postModel.userImage ?? "https://fastpng.com/images/file/default-png-lmy4k0ke9wcvs5bc.png" ,
                   ),
                 ),
